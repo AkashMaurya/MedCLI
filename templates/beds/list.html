@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Beds & Rooms - MEDCLI{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Beds & Rooms</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-1">Manage hospital rooms and bed allocations</p>
+        </div>
+        <div class="flex items-center space-x-3">
+            <button class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                <i class="fas fa-filter mr-2"></i> Filter
+            </button>
+            <button class="inline-flex items-center px-6 py-2 bg-gradient-to-r from-sky-500 to-cyan-500 text-white rounded-xl font-medium hover:from-sky-600 hover:to-cyan-600 transition shadow-lg">
+                <i class="fas fa-plus mr-2"></i> Add Room
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-sky-100 dark:bg-sky-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-bed text-sky-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">45</p>
+                    <p class="text-sm text-gray-500">Total Beds</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-check-circle text-emerald-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">32</p>
+                    <p class="text-sm text-gray-500">Available</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-user-injured text-red-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">13</p>
+                    <p class="text-sm text-gray-500">Occupied</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-amber-100 dark:bg-amber-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-tools text-amber-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">2</p>
+                    <p class="text-sm text-gray-500">Maintenance</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-violet-100 dark:bg-violet-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-door-open text-violet-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">15</p>
+                    <p class="text-sm text-gray-500">Rooms</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Type Legend -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-4">
+        <div class="flex flex-wrap items-center gap-6">
+            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Room Types:</span>
+            <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 bg-emerald-500 rounded-full"></span>
+                <span class="text-sm text-gray-600 dark:text-gray-400">General Ward</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 bg-sky-500 rounded-full"></span>
+                <span class="text-sm text-gray-600 dark:text-gray-400">Private Room</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                <span class="text-sm text-gray-600 dark:text-gray-400">ICU</span>
+            </div>
+            <div class="ml-auto flex items-center space-x-4">
+                <div class="flex items-center space-x-2">
+                    <span class="w-4 h-4 bg-emerald-500 rounded"></span>
+                    <span class="text-sm text-gray-600 dark:text-gray-400">Available</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="w-4 h-4 bg-red-500 rounded"></span>
+                    <span class="text-sm text-gray-600 dark:text-gray-400">Occupied</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rooms Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for room in rooms %}
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 {% if room.room_type == 'icu' %}bg-red-100 dark:bg-red-900{% elif room.room_type == 'private' %}bg-sky-100 dark:bg-sky-900{% else %}bg-emerald-100 dark:bg-emerald-900{% endif %} rounded-lg flex items-center justify-center">
+                        <i class="fas fa-door-closed {% if room.room_type == 'icu' %}text-red-600{% elif room.room_type == 'private' %}text-sky-600{% else %}text-emerald-600{% endif %}"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 dark:text-white">Room {{ room.room_number }}</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Floor {{ room.floor }}</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 text-xs font-medium rounded-full {% if room.room_type == 'icu' %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200{% elif room.room_type == 'private' %}bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200{% else %}bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200{% endif %}">
+                    {{ room.get_room_type_display }}
+                </span>
+            </div>
+            <div class="p-4">
+                <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400">Capacity</p>
+                        <p class="font-medium text-gray-900 dark:text-white">{{ room.capacity }} Beds</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400">Rate/Day</p>
+                        <p class="font-medium text-gray-900 dark:text-white">${{ room.rate_per_day }}</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Bed Status</p>
+                    <div class="flex flex-wrap gap-2">
+                        {% for bed in room.beds.all %}
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-medium {% if bed.status == 'available' %}bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200{% elif bed.status == 'occupied' %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200{% else %}bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200{% endif %}" title="{{ bed.bed_number }} - {{ bed.get_status_display }}">
+                            {{ bed.bed_number|slice:"1:" }}
+                        </div>
+                        {% empty %}
+                        {% for i in "1234" %}
+                        <div class="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center text-xs font-medium text-gray-400">
+                            {{ forloop.counter }}
+                        </div>
+                        {% endfor %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="px-4 py-3 bg-gray-50 dark:bg-gray-700/50 flex items-center justify-between">
+                <span class="text-sm text-gray-500 dark:text-gray-400">
+                    <i class="fas fa-bed mr-1"></i> {{ room.available_beds }}/{{ room.capacity }} Available
+                </span>
+                <button class="text-sky-600 hover:text-sky-700 text-sm font-medium">
+                    View Details <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-3 bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-12 text-center">
+            <i class="fas fa-bed text-4xl text-gray-400 mb-3"></i>
+            <p class="text-lg text-gray-500 dark:text-gray-400">No rooms found</p>
+            <p class="text-sm text-gray-400">Add your first room to get started</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

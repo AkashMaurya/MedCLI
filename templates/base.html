@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ sidebarOpen: false, darkMode: false }" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MediCare Pro - Hospital Management System{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    {% if user.is_authenticated %}
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white dark:bg-gray-800 shadow-lg flex-shrink-0" x-show="sidebarOpen" @click.away="sidebarOpen = false" x-cloak>
+            <div class="p-6">
+                <h1 class="text-2xl font-bold text-blue-600 dark:text-blue-400">MediCare Pro</h1>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Hospital Management</p>
+            </div>
+            <nav class="mt-6">
+                <a href="{% url 'accounts:dashboard' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-dashboard mr-3"></i> Dashboard
+                </a>
+                <a href="{% url 'patients:list' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-users mr-3"></i> Patients
+                </a>
+                <a href="{% url 'appointments:list' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-calendar mr-3"></i> Appointments
+                </a>
+                <a href="{% url 'inventory:list' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-pills mr-3"></i> Inventory
+                </a>
+                <a href="{% url 'beds:list' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-bed mr-3"></i> Beds & Rooms
+                </a>
+                <a href="{% url 'billing:list' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-file-invoice-dollar mr-3"></i> Billing
+                </a>
+                <a href="{% url 'emr:list' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-notes-medical mr-3"></i> Medical Records
+                </a>
+                <a href="{% url 'lab:list' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-flask mr-3"></i> Laboratory
+                </a>
+                <a href="{% url 'chat:list' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-comments mr-3"></i> Messages
+                </a>
+                <a href="{% url 'staff:list' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-user-nurse mr-3"></i> Staff
+                </a>
+                <a href="{% url 'reports:analytics' %}" class="block px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <i class="fas fa-chart-bar mr-3"></i> Reports & Analytics
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Nav -->
+            <header class="bg-white dark:bg-gray-800 shadow-sm">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <button @click="sidebarOpen = !sidebarOpen" class="text-gray-500 dark:text-gray-400">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div class="flex items-center space-x-4">
+                        <button @click="darkMode = !darkMode" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
+                            <i class="fas fa-moon" x-show="!darkMode"></i>
+                            <i class="fas fa-sun" x-show="darkMode" x-cloak></i>
+                        </button>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm font-medium">{{ user.get_full_name }}</span>
+                            <span class="px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded">{{ user.get_role_display }}</span>
+                            <a href="{% url 'accounts:logout' %}" class="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                {% if messages %}
+                <div class="mb-4">
+                    {% for message in messages %}
+                    <div class="p-4 rounded-lg {% if message.tags == 'error' %}bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200{% else %}bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200{% endif %}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    {% else %}
+    <div class="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
+        {% block auth_content %}{% endblock %}
+    </div>
+    {% endif %}
+</body>
+</html>

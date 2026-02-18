@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Appointment Calendar{% endblock %}
+{% block content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-3xl font-bold">Appointment Calendar</h1>
+        <a href="{% url 'appointments:list' %}" class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+            <i class="fas fa-list mr-2"></i>List View
+        </a>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+        <div class="grid grid-cols-7 gap-4">
+            <div class="text-center font-semibold">Sun</div>
+            <div class="text-center font-semibold">Mon</div>
+            <div class="text-center font-semibold">Tue</div>
+            <div class="text-center font-semibold">Wed</div>
+            <div class="text-center font-semibold">Thu</div>
+            <div class="text-center font-semibold">Fri</div>
+            <div class="text-center font-semibold">Sat</div>
+            {% for day in "1234567891011121314151617181920212223242526272829303132" %}
+            <div class="border dark:border-gray-700 rounded p-2 h-24 hover:bg-gray-50 dark:hover:bg-gray-700">
+                <div class="text-sm font-medium">{{ forloop.counter }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

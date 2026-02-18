@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - MEDCLI{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-1">Welcome back, {{ user.get_full_name }}!</p>
+        </div>
+        <div class="flex items-center space-x-3">
+            <span class="px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300 rounded-full text-sm font-medium">
+                {{ user.get_role_display }}
+            </span>
+            <span class="text-sm text-gray-500 dark:text-gray-400">
+                <i class="fas fa-calendar mr-1"></i> {% now "F j, Y" %}
+            </span>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-gradient-to-br from-sky-500 to-cyan-500 rounded-2xl shadow-lg p-6 text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sky-100 text-sm">Total Patients</p>
+                    <p class="text-4xl font-bold mt-2">{{ total_patients }}</p>
+                    <p class="text-sky-100 text-sm mt-2"><i class="fas fa-arrow-up mr-1"></i> +12 this week</p>
+                </div>
+                <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-users text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl shadow-lg p-6 text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-emerald-100 text-sm">Today's Appointments</p>
+                    <p class="text-4xl font-bold mt-2">{{ total_appointments }}</p>
+                    <p class="text-emerald-100 text-sm mt-2"><i class="fas fa-clock mr-1"></i> 8 remaining</p>
+                </div>
+                <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-calendar-check text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-violet-500 to-purple-500 rounded-2xl shadow-lg p-6 text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-violet-100 text-sm">Available Beds</p>
+                    <p class="text-4xl font-bold mt-2">{{ available_beds }}</p>
+                    <p class="text-violet-100 text-sm mt-2"><i class="fas fa-bed mr-1"></i> of 45 total</p>
+                </div>
+                <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-procedures text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl shadow-lg p-6 text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-amber-100 text-sm">Pending Bills</p>
+                    <p class="text-4xl font-bold mt-2">{{ pending_bills }}</p>
+                    <p class="text-amber-100 text-sm mt-2"><i class="fas fa-exclamation mr-1"></i> Needs attention</p>
+                </div>
+                <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-file-invoice-dollar text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <a href="{% url 'patients:add' %}" class="flex flex-col items-center p-4 bg-sky-50 dark:bg-sky-900/30 rounded-xl hover:bg-sky-100 dark:hover:bg-sky-900/50 transition">
+                <div class="w-12 h-12 bg-sky-500 rounded-xl flex items-center justify-center mb-2">
+                    <i class="fas fa-user-plus text-white"></i>
+                </div>
+                <span class="text-sm text-gray-700 dark:text-gray-300">Add Patient</span>
+            </a>
+            <a href="{% url 'appointments:add' %}" class="flex flex-col items-center p-4 bg-emerald-50 dark:bg-emerald-900/30 rounded-xl hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition">
+                <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center mb-2">
+                    <i class="fas fa-calendar-plus text-white"></i>
+                </div>
+                <span class="text-sm text-gray-700 dark:text-gray-300">New Appointment</span>
+            </a>
+            <a href="{% url 'beds:list' %}" class="flex flex-col items-center p-4 bg-violet-50 dark:bg-violet-900/30 rounded-xl hover:bg-violet-100 dark:hover:bg-violet-900/50 transition">
+                <div class="w-12 h-12 bg-violet-500 rounded-xl flex items-center justify-center mb-2">
+                    <i class="fas fa-bed text-white"></i>
+                </div>
+                <span class="text-sm text-gray-700 dark:text-gray-300">Bed Status</span>
+            </a>
+            <a href="{% url 'inventory:list' %}" class="flex flex-col items-center p-4 bg-amber-50 dark:bg-amber-900/30 rounded-xl hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">
+                <div class="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center mb-2">
+                    <i class="fas fa-pills text-white"></i>
+                </div>
+                <span class="text-sm text-gray-700 dark:text-gray-300">Inventory</span>
+            </a>
+            <a href="{% url 'billing:add' %}" class="flex flex-col items-center p-4 bg-rose-50 dark:bg-rose-900/30 rounded-xl hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">
+                <div class="w-12 h-12 bg-rose-500 rounded-xl flex items-center justify-center mb-2">
+                    <i class="fas fa-receipt text-white"></i>
+                </div>
+                <span class="text-sm text-gray-700 dark:text-gray-300">New Bill</span>
+            </a>
+            <a href="{% url 'lab:list' %}" class="flex flex-col items-center p-4 bg-cyan-50 dark:bg-cyan-900/30 rounded-xl hover:bg-cyan-100 dark:hover:bg-cyan-900/50 transition">
+                <div class="w-12 h-12 bg-cyan-500 rounded-xl flex items-center justify-center mb-2">
+                    <i class="fas fa-flask text-white"></i>
+                </div>
+                <span class="text-sm text-gray-700 dark:text-gray-300">Lab Tests</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Recent Appointments -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Recent Appointments</h2>
+                <a href="{% url 'appointments:list' %}" class="text-sky-600 hover:text-sky-700 text-sm font-medium">View All</a>
+            </div>
+            <div class="divide-y divide-gray-200 dark:divide-gray-700">
+                {% for appointment in recent_appointments %}
+                <div class="px-6 py-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-sky-400 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold">
+                                {{ appointment.patient.user.first_name|slice:":1" }}
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900 dark:text-white">{{ appointment.patient.user.get_full_name }}</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Dr. {{ appointment.doctor.last_name }} • {{ appointment.reason|default:"General Checkup" }}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ appointment.appointment_date }}</p>
+                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium {% if appointment.status == 'completed' %}bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200{% elif appointment.status == 'scheduled' %}bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200{% elif appointment.status == 'cancelled' %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200{% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {{ appointment.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="px-6 py-8 text-center text-gray-500 dark:text-gray-400">
+                    <i class="fas fa-calendar-times text-4xl mb-2"></i>
+                    <p>No recent appointments</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Announcements -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Announcements</h2>
+                <a href="{% url 'accounts:announcements' %}" class="text-sky-600 hover:text-sky-700 text-sm font-medium">View All</a>
+            </div>
+            <div class="divide-y divide-gray-200 dark:divide-gray-700">
+                {% for announcement in announcements %}
+                <div class="px-6 py-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-amber-100 dark:bg-amber-900 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-bullhorn text-amber-600 dark:text-amber-400 text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900 dark:text-white">{{ announcement.title }}</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ announcement.content|truncatewords:15 }}</p>
+                            <p class="text-xs text-gray-400 mt-2">{{ announcement.created_at|timesince }} ago</p>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="px-6 py-8 text-center text-gray-500 dark:text-gray-400">
+                    <i class="fas fa-bullhorn text-4xl mb-2"></i>
+                    <p>No announcements</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Stock Alert -->
+    {% if low_stock_medicines > 0 %}
+    <div class="bg-gradient-to-r from-red-500 to-rose-500 rounded-2xl shadow-lg p-6 text-white">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-exclamation-triangle text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-red-100 text-sm">Inventory Alert</p>
+                    <p class="text-2xl font-bold">{{ low_stock_medicines }} medicines are running low on stock!</p>
+                </div>
+            </div>
+            <a href="{% url 'inventory:list' %}" class="bg-white text-red-600 px-6 py-2 rounded-lg font-medium hover:bg-red-50 transition">
+                Check Inventory
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

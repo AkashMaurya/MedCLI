@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true', showPassword: false }" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MEDCLI Healthcare Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#0284c7',
+                        accent: '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-sky-900 to-slate-900 dark:from-slate-950 dark:via-sky-950 dark:to-slate-950 relative overflow-hidden transition-colors duration-300">
+    <!-- Animated Background -->
+    <div class="absolute inset-0">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%239C92AC\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white/10 dark:bg-slate-900/50 backdrop-blur-xl fixed w-full z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="{% url 'accounts:home' %}" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg shadow-sky-500/30">
+                        <i class="fas fa-heartbeat text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-white">MEDCLI</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="{% url 'accounts:home' %}" class="text-gray-300 hover:text-white transition">Home</a>
+                    <a href="{% url 'accounts:about' %}" class="text-gray-300 hover:text-white transition">About</a>
+                    <a href="{% url 'accounts:announcements' %}" class="text-gray-300 hover:text-white transition">Announcements</a>
+                    <!-- Theme Toggle -->
+                    <button @click="darkMode = !darkMode; localStorage.setItem('darkMode', darkMode)"
+                            class="p-2 rounded-xl bg-white/10 text-gray-300 hover:bg-white/20 transition-all duration-300">
+                        <i class="fas fa-moon text-lg" x-show="!darkMode"></i>
+                        <i class="fas fa-sun text-lg text-yellow-400" x-show="darkMode" x-cloak></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen flex items-center justify-center px-4 py-20">
+        <div class="w-full max-w-6xl grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Side - Branding -->
+            <div class="hidden lg:block">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center px-4 py-2 bg-sky-500/20 rounded-full text-sky-300 text-sm mb-6 backdrop-blur-sm border border-sky-400/20">
+                        <i class="fas fa-shield-alt mr-2"></i>
+                        Secure Healthcare Platform
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                        Welcome to<br>
+                        <span class="bg-gradient-to-r from-sky-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">MEDCLI</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 dark:text-gray-400 mb-10 max-w-lg">
+                        Your comprehensive healthcare management solution. Access your dashboard to manage patients, appointments, and more.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 max-w-md">
+                        <div class="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300 hover:-translate-y-1">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-14 h-14 bg-sky-500/30 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-lock text-sky-400 text-2xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white font-bold text-lg">Secure</div>
+                                    <div class="text-gray-400 text-sm">End-to-end encryption</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300 hover:-translate-y-1">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-14 h-14 bg-cyan-500/30 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-clock text-cyan-400 text-2xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white font-bold text-lg">24/7</div>
+                                    <div class="text-gray-400 text-sm">Always available</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300 hover:-translate-y-1">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-14 h-14 bg-teal-500/30 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-shield-virus text-teal-400 text-2xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white font-bold text-lg">HIPAA</div>
+                                    <div class="text-gray-400 text-sm">Compliant</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300 hover:-translate-y-1">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-14 h-14 bg-emerald-500/30 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-chart-line text-emerald-400 text-2xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white font-bold text-lg">Analytics</div>
+                                    <div class="text-gray-400 text-sm">Real-time insights</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Login Form -->
+            <div class="w-full max-w-md mx-auto">
+                <div class="bg-white/10 dark:bg-slate-800/50 backdrop-blur-2xl rounded-3xl p-8 shadow-2xl border border-white/20">
+                    <!-- Mobile Logo -->
+                    <div class="lg:hidden text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-sky-500 to-cyan-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-sky-500/30">
+                            <i class="fas fa-heartbeat text-white text-2xl"></i>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-white mb-2">Sign In</h2>
+                        <p class="text-gray-400">Access your healthcare dashboard</p>
+                    </div>
+
+                    {% if form.errors %}
+                    <div class="bg-red-500/20 border border-red-500/50 rounded-2xl p-4 mb-6 backdrop-blur-sm">
+                        <p class="text-red-300 text-sm text-center">
+                            <i class="fas fa-exclamation-circle mr-2"></i>
+                            Invalid username or password. Please try again.
+                        </p>
+                    </div>
+                    {% endif %}
+
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        <div>
+                            <label for="username" class="block text-sm font-medium text-gray-300 mb-2">
+                                <i class="fas fa-user mr-2 text-sky-400"></i>Username
+                            </label>
+                            <input type="text" name="username" id="username" required
+                                class="w-full px-4 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all duration-300"
+                                placeholder="Enter your username">
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-300 mb-2">
+                                <i class="fas fa-key mr-2 text-sky-400"></i>Password
+                            </label>
+                            <div class="relative">
+                                <input :type="showPassword ? 'text' : 'password'" name="password" id="password" required
+                                    class="w-full px-4 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all duration-300"
+                                    placeholder="Enter your password">
+                                <button type="button" @click="showPassword = !showPassword" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition">
+                                    <i class="fas fa-eye" x-show="!showPassword"></i>
+                                    <i class="fas fa-eye-slash" x-show="showPassword" x-cloak></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-sky-500 to-cyan-500 text-white py-4 rounded-xl font-semibold text-lg hover:from-sky-600 hover:to-cyan-600 transition-all duration-300 shadow-xl shadow-sky-500/30 hover:shadow-sky-500/50 flex items-center justify-center group">
+                            <i class="fas fa-sign-in-alt mr-2 group-hover:animate-pulse"></i>
+                            Sign In
+                        </button>
+                    </form>
+
+                    <!-- Demo Credentials -->
+                    <div class="mt-8 p-6 bg-white/5 rounded-2xl border border-white/10">
+                        <p class="text-sm text-gray-400 font-medium mb-4 text-center">
+                            <i class="fas fa-info-circle mr-2 text-sky-400"></i>
+                            Demo Credentials
+                        </p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white/10 rounded-xl p-3 text-center hover:bg-white/15 transition">
+                                <div class="text-gray-400 text-xs mb-1">Admin</div>
+                                <div class="text-white font-mono text-sm">admin / admin123</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-3 text-center hover:bg-white/15 transition">
+                                <div class="text-gray-400 text-xs mb-1">Doctor</div>
+                                <div class="text-white font-mono text-sm">doctor1 / doctor123</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-3 text-center hover:bg-white/15 transition">
+                                <div class="text-gray-400 text-xs mb-1">Nurse</div>
+                                <div class="text-white font-mono text-sm">nurse1 / nurse123</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-3 text-center hover:bg-white/15 transition">
+                                <div class="text-gray-400 text-xs mb-1">Patient</div>
+                                <div class="text-white font-mono text-sm">patient1 / patient123</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 text-center">
+                        <a href="{% url 'accounts:home' %}" class="text-sky-400 hover:text-sky-300 text-sm transition inline-flex items-center group">
+                            <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="absolute bottom-0 w-full py-4 text-center text-gray-500 text-sm bg-slate-900/50 backdrop-blur-sm border-t border-white/10">
+        <p>&copy; 2024 MEDCLI. All rights reserved.</p>
+    </footer>
+</body>
+</html>

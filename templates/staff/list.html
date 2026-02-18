@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Staff - MEDCLI{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Staff Management</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-1">Manage hospital staff and schedules</p>
+        </div>
+        <div class="flex items-center space-x-3">
+            <button class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                <i class="fas fa-calendar mr-2"></i> Schedule
+            </button>
+            <button class="inline-flex items-center px-6 py-2 bg-gradient-to-r from-sky-500 to-cyan-500 text-white rounded-xl font-medium hover:from-sky-600 hover:to-cyan-600 transition shadow-lg">
+                <i class="fas fa-plus mr-2"></i> Add Staff
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-sky-100 dark:bg-sky-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-users text-sky-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ staff.count }}</p>
+                    <p class="text-sm text-gray-500">Total Staff</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-violet-100 dark:bg-violet-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-user-md text-violet-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">100</p>
+                    <p class="text-sm text-gray-500">Doctors</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-user-nurse text-emerald-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">100</p>
+                    <p class="text-sm text-gray-500">Nurses</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-amber-100 dark:bg-amber-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-pills text-amber-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">100</p>
+                    <p class="text-sm text-gray-500">Pharmacists</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-rose-100 dark:bg-rose-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-flask text-rose-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">100</p>
+                    <p class="text-sm text-gray-500">Lab Techs</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-4">
+        <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex-1">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" placeholder="Search staff by name or ID..." class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+            </div>
+            <select class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option>All Departments</option>
+                <option>Emergency</option>
+                <option>Cardiology</option>
+                <option>Neurology</option>
+                <option>Orthopedics</option>
+                <option>Pediatrics</option>
+            </select>
+            <select class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <option>All Roles</option>
+                <option>Doctor</option>
+                <option>Nurse</option>
+                <option>Pharmacist</option>
+                <option>Lab Technician</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Staff Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for member in staff %}
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+            <div class="p-6">
+                <div class="flex items-start space-x-4">
+                    <div class="w-16 h-16 bg-gradient-to-br from-sky-400 to-cyan-400 rounded-2xl flex items-center justify-center text-white font-bold text-xl">
+                        {{ member.user.first_name|slice:":1" }}{{ member.user.last_name|slice:":1" }}
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ member.user.get_full_name }}</h3>
+                        <p class="text-sky-600 dark:text-sky-400 text-sm">{{ member.designation }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                            <i class="fas fa-id-badge mr-1"></i> {{ member.employee_id }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-4 space-y-2">
+                    <div class="flex items-center text-sm">
+                        <i class="fas fa-building w-5 text-gray-400 mr-2"></i>
+                        <span class="text-gray-600 dark:text-gray-400">{{ member.get_department_display }}</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <i class="fas fa-graduation-cap w-5 text-gray-400 mr-2"></i>
+                        <span class="text-gray-600 dark:text-gray-400">{{ member.qualification }}</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <i class="fas fa-clock w-5 text-gray-400 mr-2"></i>
+                        <span class="text-gray-600 dark:text-gray-400">{{ member.experience_years }} years experience</span>
+                    </div>
+                    {% if member.specialization %}
+                    <div class="flex items-center text-sm">
+                        <i class="fas fa-stethoscope w-5 text-gray-400 mr-2"></i>
+                        <span class="text-gray-600 dark:text-gray-400">{{ member.specialization }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="px-6 py-3 bg-gray-50 dark:bg-gray-700/50 flex items-center justify-between">
+                <span class="text-xs text-gray-500 dark:text-gray-400">
+                    <i class="fas fa-calendar-alt mr-1"></i> Joined {{ member.joining_date|date:"M Y" }}
+                </span>
+                <div class="flex items-center space-x-2">
+                    <button class="p-1.5 text-sky-600 hover:bg-sky-50 dark:hover:bg-sky-900/30 rounded-lg transition" title="View">
+                        <i class="fas fa-eye text-sm"></i>
+                    </button>
+                    <button class="p-1.5 text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/30 rounded-lg transition" title="Edit">
+                        <i class="fas fa-edit text-sm"></i>
+                    </button>
+                    <button class="p-1.5 text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/30 rounded-lg transition" title="Schedule">
+                        <i class="fas fa-calendar text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-3 bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-12 text-center">
+            <i class="fas fa-users text-4xl text-gray-400 mb-3"></i>
+            <p class="text-lg text-gray-500 dark:text-gray-400">No staff members found</p>
+            <p class="text-sm text-gray-400">Add your first staff member to get started</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true', mobileMenu: false }" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - MEDCLI Healthcare Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#0284c7',
+                        accent: '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-lg fixed w-full z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="{% url 'accounts:home' %}" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg shadow-sky-500/30">
+                            <i class="fas fa-heartbeat text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-sky-600 to-cyan-600 dark:from-sky-400 dark:to-cyan-400 bg-clip-text text-transparent">MEDCLI</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="{% url 'accounts:home' %}" class="text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition">Home</a>
+                    <a href="{% url 'accounts:about' %}" class="text-sky-600 dark:text-sky-400 font-medium">About</a>
+                    <a href="{% url 'accounts:announcements' %}" class="text-gray-600 dark:text-gray-300 hover:text-sky-600 dark:hover:text-sky-400 transition">Announcements</a>
+                    <!-- Theme Toggle -->
+                    <button @click="darkMode = !darkMode; localStorage.setItem('darkMode', darkMode)"
+                            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all duration-300">
+                        <i class="fas fa-moon text-lg" x-show="!darkMode"></i>
+                        <i class="fas fa-sun text-lg text-yellow-400" x-show="darkMode" x-cloak></i>
+                    </button>
+                    <a href="{% url 'accounts:login' %}" class="bg-gradient-to-r from-sky-500 to-cyan-500 text-white px-6 py-2 rounded-xl font-medium hover:from-sky-600 hover:to-cyan-600 transition shadow-lg shadow-sky-500/30 hover:shadow-sky-500/50">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </a>
+                </div>
+                <div class="md:hidden flex items-center space-x-2">
+                    <button @click="darkMode = !darkMode; localStorage.setItem('darkMode', darkMode)"
+                            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300">
+                        <i class="fas fa-moon" x-show="!darkMode"></i>
+                        <i class="fas fa-sun text-yellow-400" x-show="darkMode" x-cloak></i>
+                    </button>
+                    <button @click="mobileMenu = !mobileMenu" class="text-gray-600 dark:text-gray-300 p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenu" x-cloak x-transition class="md:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-800">
+            <div class="px-4 py-3 space-y-3">
+                <a href="{% url 'accounts:home' %}" class="block text-gray-600 dark:text-gray-300">Home</a>
+                <a href="{% url 'accounts:about' %}" class="block text-sky-600 dark:text-sky-400 font-medium">About</a>
+                <a href="{% url 'accounts:announcements' %}" class="block text-gray-600 dark:text-gray-300">Announcements</a>
+                <a href="{% url 'accounts:login' %}" class="block bg-gradient-to-r from-sky-500 to-cyan-500 text-white px-4 py-2 rounded-lg text-center">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-slate-900 via-sky-900 to-slate-900 dark:from-slate-950 dark:via-sky-950 dark:to-slate-950 relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%239C92AC\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40"></div>
+            <div class="absolute top-20 left-10 w-72 h-72 bg-sky-500/20 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center py-20">
+                <div class="inline-flex items-center px-4 py-2 bg-sky-500/20 dark:bg-sky-500/30 rounded-full text-sky-300 text-sm mb-6 backdrop-blur-sm border border-sky-400/20">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    About MEDCLI
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                    Transforming Healthcare<br>
+                    <span class="bg-gradient-to-r from-sky-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">Management</span>
+                </h1>
+                <p class="text-xl text-gray-300 dark:text-gray-400 max-w-2xl mx-auto">
+                    MEDCLI is a comprehensive hospital management system designed to revolutionize how healthcare facilities operate.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center px-4 py-2 bg-sky-100 dark:bg-sky-900/30 rounded-full text-sky-600 dark:text-sky-400 text-sm mb-4">
+                        <i class="fas fa-bullseye mr-2"></i>Our Mission
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">Empowering Healthcare Providers</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+                        At MEDCLI, we believe that healthcare management should be seamless, efficient, and patient-centric. Our mission is to empower healthcare providers with cutting-edge technology that simplifies operations and enhances patient care.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+                        We understand the challenges faced by modern healthcare facilities - from managing patient records to coordinating staff schedules. That's why we've built an all-in-one solution that addresses these challenges head-on.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gradient-to-br from-sky-50 to-cyan-50 dark:from-sky-900/30 dark:to-cyan-900/30 rounded-2xl p-6 border border-sky-100 dark:border-sky-800">
+                            <div class="text-4xl font-bold bg-gradient-to-r from-sky-600 to-cyan-600 bg-clip-text text-transparent">500+</div>
+                            <div class="text-gray-600 dark:text-gray-400">Healthcare Providers</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-cyan-50 to-teal-50 dark:from-cyan-900/30 dark:to-teal-900/30 rounded-2xl p-6 border border-cyan-100 dark:border-cyan-800">
+                            <div class="text-4xl font-bold bg-gradient-to-r from-cyan-600 to-teal-600 bg-clip-text text-transparent">1M+</div>
+                            <div class="text-gray-600 dark:text-gray-400">Patient Records</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-sky-500 to-cyan-500 rounded-3xl transform rotate-3 opacity-20"></div>
+                    <div class="relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-8 border border-gray-100 dark:border-slate-700">
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-14 h-14 bg-gradient-to-br from-sky-500 to-cyan-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg shadow-sky-500/30 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-heart text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 dark:text-white text-lg">Patient-Centered Care</h4>
+                                    <p class="text-gray-600 dark:text-gray-400">Every feature is designed with patient wellbeing in mind</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-14 h-14 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-shield-alt text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 dark:text-white text-lg">Data Security</h4>
+                                    <p class="text-gray-600 dark:text-gray-400">Enterprise-grade security for sensitive medical data</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-14 h-14 bg-gradient-to-br from-teal-500 to-emerald-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg shadow-teal-500/30 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-rocket text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 dark:text-white text-lg">Continuous Innovation</h4>
+                                    <p class="text-gray-600 dark:text-gray-400">Regular updates with new features and improvements</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 bg-gradient-to-br from-slate-50 to-sky-50 dark:from-slate-900 dark:to-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 bg-sky-100 dark:bg-sky-900/30 rounded-full text-sky-600 dark:text-sky-400 text-sm mb-4">
+                    <i class="fas fa-gem mr-2"></i>Our Values
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Our Core Values</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">The principles that guide everything we do</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 text-center border border-gray-100 dark:border-slate-700 hover:-translate-y-2 group">
+                    <div class="w-20 h-20 bg-gradient-to-br from-sky-500 to-cyan-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-sky-500/30 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-hand-holding-heart text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Compassion</h3>
+                    <p class="text-gray-600 dark:text-gray-400">We put patients first in every decision we make</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 text-center border border-gray-100 dark:border-slate-700 hover:-translate-y-2 group">
+                    <div class="w-20 h-20 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-lightbulb text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Innovation</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Constantly improving with the latest technology</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 text-center border border-gray-100 dark:border-slate-700 hover:-translate-y-2 group">
+                    <div class="w-20 h-20 bg-gradient-to-br from-teal-500 to-emerald-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-teal-500/30 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-award text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Excellence</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Committed to the highest quality standards</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 text-center border border-gray-100 dark:border-slate-700 hover:-translate-y-2 group">
+                    <div class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-green-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-users text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Collaboration</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Working together with healthcare professionals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 bg-sky-100 dark:bg-sky-900/30 rounded-full text-sky-600 dark:text-sky-400 text-sm mb-4">
+                    <i class="fas fa-user-tie mr-2"></i>Leadership
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Leadership Team</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Meet the people driving MEDCLI forward</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center group">
+                    <div class="w-36 h-36 bg-gradient-to-br from-sky-400 to-cyan-400 rounded-full mx-auto mb-6 flex items-center justify-center shadow-xl shadow-sky-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-user text-white text-5xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Dr. Sarah Johnson</h3>
+                    <p class="text-sky-600 dark:text-sky-400 font-medium">CEO & Founder</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">20+ years in healthcare innovation</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-36 h-36 bg-gradient-to-br from-cyan-400 to-teal-400 rounded-full mx-auto mb-6 flex items-center justify-center shadow-xl shadow-cyan-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-user text-white text-5xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Michael Chen</h3>
+                    <p class="text-sky-600 dark:text-sky-400 font-medium">CTO</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Former tech lead at major health systems</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-36 h-36 bg-gradient-to-br from-teal-400 to-emerald-400 rounded-full mx-auto mb-6 flex items-center justify-center shadow-xl shadow-teal-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-user text-white text-5xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Emily Williams</h3>
+                    <p class="text-sky-600 dark:text-sky-400 font-medium">Chief Medical Officer</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Board-certified physician</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-36 h-36 bg-gradient-to-br from-emerald-400 to-green-400 rounded-full mx-auto mb-6 flex items-center justify-center shadow-xl shadow-emerald-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-user text-white text-5xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">David Park</h3>
+                    <p class="text-sky-600 dark:text-sky-400 font-medium">VP of Operations</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Expert in healthcare workflows</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-600 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Join the MEDCLI Family</h2>
+            <p class="text-xl text-sky-100 mb-8">Experience the future of healthcare management today.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'accounts:login' %}" class="inline-flex items-center justify-center bg-white text-sky-600 px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-gray-100 transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login Now
+                </a>
+                <a href="{% url 'accounts:home' %}" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-white/10 transition-all duration-300">
+                    <i class="fas fa-home mr-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 dark:bg-slate-950 text-gray-400 py-12 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg shadow-sky-500/30">
+                            <i class="fas fa-heartbeat text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white">MEDCLI</span>
+                    </div>
+                    <p class="text-sm">A comprehensive healthcare management system designed for modern hospitals and clinics.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{% url 'accounts:home' %}" class="hover:text-sky-400 transition">Home</a></li>
+                        <li><a href="{% url 'accounts:about' %}" class="hover:text-sky-400 transition">About</a></li>
+                        <li><a href="{% url 'accounts:announcements' %}" class="hover:text-sky-400 transition">Announcements</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fas fa-phone mr-2 text-sky-400"></i>+1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope mr-2 text-sky-400"></i>info@medcli.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2 text-sky-400"></i>123 Healthcare Ave</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-sky-600 transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-sky-600 transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-sky-600 transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2024 MEDCLI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

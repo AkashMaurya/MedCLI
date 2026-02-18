@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Messages - MEDCLI{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Messages</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-1">Internal communication and notifications</p>
+        </div>
+        <button class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-sky-500 to-cyan-500 text-white rounded-xl font-medium hover:from-sky-600 hover:to-cyan-600 transition shadow-lg">
+            <i class="fas fa-plus mr-2"></i> Compose
+        </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-sky-100 dark:bg-sky-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-inbox text-sky-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ messages.count }}</p>
+                    <p class="text-sm text-gray-500">Total Messages</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-violet-100 dark:bg-violet-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-envelope text-violet-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">8</p>
+                    <p class="text-sm text-gray-500">Unread</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-paper-plane text-emerald-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">24</p>
+                    <p class="text-sm text-gray-500">Sent</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-amber-100 dark:bg-amber-900 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-star text-amber-600"></i>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">5</p>
+                    <p class="text-sm text-gray-500">Starred</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-4 gap-6">
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                    <nav class="space-y-1">
+                        <a href="#" class="flex items-center px-4 py-3 text-sky-600 bg-sky-50 dark:bg-sky-900/30 rounded-xl font-medium">
+                            <i class="fas fa-inbox w-5 mr-3"></i>
+                            Inbox
+                            <span class="ml-auto bg-sky-500 text-white text-xs px-2 py-0.5 rounded-full">8</span>
+                        </a>
+                        <a href="#" class="flex items-center px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl">
+                            <i class="fas fa-paper-plane w-5 mr-3"></i>
+                            Sent
+                        </a>
+                        <a href="#" class="flex items-center px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl">
+                            <i class="fas fa-file-alt w-5 mr-3"></i>
+                            Drafts
+                        </a>
+                        <a href="#" class="flex items-center px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl">
+                            <i class="fas fa-star w-5 mr-3"></i>
+                            Starred
+                        </a>
+                        <a href="#" class="flex items-center px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl">
+                            <i class="fas fa-trash w-5 mr-3"></i>
+                            Trash
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages List -->
+        <div class="lg:col-span-3">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                <div class="divide-y divide-gray-200 dark:divide-gray-700">
+                    {% for message in messages %}
+                    <div class="p-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition cursor-pointer {% if not message.is_read %}bg-sky-50 dark:bg-sky-900/20{% endif %}">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-violet-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
+                                {{ message.sender.first_name|slice:":1" }}{{ message.sender.last_name|slice:":1" }}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between mb-1">
+                                    <div class="flex items-center space-x-2">
+                                        <p class="font-semibold text-gray-900 dark:text-white">{{ message.sender.get_full_name }}</p>
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">{{ message.sender.get_role_display }}</span>
+                                        {% if not message.is_read %}
+                                        <span class="px-2 py-0.5 text-xs bg-sky-500 text-white rounded-full">New</span>
+                                        {% endif %}
+                                    </div>
+                                    <span class="text-xs text-gray-500 dark:text-gray-400">{{ message.created_at|timesince }} ago</span>
+                                </div>
+                                {% if message.subject %}
+                                <p class="font-medium text-gray-900 dark:text-white mb-1">{{ message.subject }}</p>
+                                {% endif %}
+                                <p class="text-sm text-gray-600 dark:text-gray-400 truncate">{{ message.message }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="p-12 text-center">
+                        <i class="fas fa-inbox text-4xl text-gray-400 mb-3"></i>
+                        <p class="text-lg text-gray-500 dark:text-gray-400">No messages</p>
+                        <p class="text-sm text-gray-400">Your inbox is empty</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

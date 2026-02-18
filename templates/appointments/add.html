@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Appointment - MEDCLI{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Breadcrumb -->
+    <div class="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+        <a href="{% url 'appointments:list' %}" class="hover:text-sky-600">Appointments</a>
+        <i class="fas fa-chevron-right text-xs"></i>
+        <span class="text-gray-900 dark:text-white">Book Appointment</span>
+    </div>
+
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Book Appointment</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-1">Schedule a new appointment for a patient</p>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Main Form -->
+        <div class="lg:col-span-2">
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+
+                <!-- Patient Selection -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="font-semibold text-gray-900 dark:text-white">
+                            <i class="fas fa-user mr-2 text-sky-500"></i>
+                            Patient Information
+                        </h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Select Patient *
+                                </label>
+                                <select name="patient" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                    <option value="">-- Select Patient --</option>
+                                    {% for patient in patients %}
+                                    <option value="{{ patient.id }}">{{ patient.user.get_full_name }} ({{ patient.patient_id }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Or Search Patient
+                                </label>
+                                <div class="relative">
+                                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="text" placeholder="Search by name or ID..." class="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor & Schedule -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="font-semibold text-gray-900 dark:text-white">
+                            <i class="fas fa-user-md mr-2 text-violet-500"></i>
+                            Doctor & Schedule
+                        </h2>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Select Doctor *
+                            </label>
+                            <select name="doctor" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <option value="">-- Select Doctor --</option>
+                                {% for doctor in doctors %}
+                                <option value="{{ doctor.id }}">Dr. {{ doctor.get_full_name }} - {{ doctor.staffprofile.specialization|default:"General" }}</option>
+                                {% empty %}
+                                <option value="">No doctors available</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Appointment Date *
+                                </label>
+                                <input type="date" name="appointment_date" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Preferred Time *
+                                </label>
+                                <select name="appointment_time" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                    <option value="">-- Select Time --</option>
+                                    <option value="09:00">09:00 AM</option>
+                                    <option value="09:30">09:30 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="10:30">10:30 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="11:30">11:30 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="14:30">02:30 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="15:30">03:30 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                    <option value="16:30">04:30 PM</option>
+                                    <option value="17:00">05:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointment Details -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="font-semibold text-gray-900 dark:text-white">
+                            <i class="fas fa-clipboard-list mr-2 text-emerald-500"></i>
+                            Appointment Details
+                        </h2>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Reason for Visit *
+                            </label>
+                            <select name="reason" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <option value="">-- Select Reason --</option>
+                                <option value="General Checkup">General Checkup</option>
+                                <option value="Follow-up Visit">Follow-up Visit</option>
+                                <option value="Consultation">Consultation</option>
+                                <option value="Lab Test Review">Lab Test Review</option>
+                                <option value="Prescription Refill">Prescription Refill</option>
+                                <option value="Vaccination">Vaccination</option>
+                                <option value="Emergency">Emergency</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Additional Notes
+                            </label>
+                            <textarea name="notes" rows="3" placeholder="Any additional information or symptoms..." class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Appointment Type
+                            </label>
+                            <div class="flex flex-wrap gap-3">
+                                <label class="inline-flex items-center px-4 py-2 bg-sky-50 dark:bg-sky-900/30 border-2 border-sky-500 text-sky-700 dark:text-sky-300 rounded-xl cursor-pointer">
+                                    <input type="radio" name="appointment_type" value="opd" checked class="mr-2">
+                                    <i class="fas fa-hospital mr-2"></i> OPD
+                                </label>
+                                <label class="inline-flex items-center px-4 py-2 bg-gray-50 dark:bg-gray-700 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl cursor-pointer hover:border-sky-500">
+                                    <input type="radio" name="appointment_type" value="emergency" class="mr-2">
+                                    <i class="fas fa-ambulance mr-2"></i> Emergency
+                                </label>
+                                <label class="inline-flex items-center px-4 py-2 bg-gray-50 dark:bg-gray-700 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl cursor-pointer hover:border-sky-500">
+                                    <input type="radio" name="appointment_type" value="telemedicine" class="mr-2">
+                                    <i class="fas fa-video mr-2"></i> Telemedicine
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="flex items-center justify-end space-x-4">
+                    <a href="{% url 'appointments:list' %}" class="px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                        Cancel
+                    </a>
+                    <button type="submit" class="inline-flex items-center px-8 py-3 bg-gradient-to-r from-sky-500 to-cyan-500 text-white rounded-xl font-medium hover:from-sky-600 hover:to-cyan-600 transition shadow-lg">
+                        <i class="fas fa-calendar-check mr-2"></i>
+                        Book Appointment
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="lg:col-span-1 space-y-6">
+            <!-- Available Slots -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                    <h2 class="font-semibold text-gray-900 dark:text-white">
+                        <i class="fas fa-clock mr-2 text-amber-500"></i>
+                        Available Slots Today
+                    </h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="px-3 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-lg text-sm hover:bg-emerald-200 dark:hover:bg-emerald-900/50 transition">
+                            09:00
+                        </button>
+                        <button class="px-3 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-lg text-sm hover:bg-emerald-200 dark:hover:bg-emerald-900/50 transition">
+                            10:00
+                        </button>
+                        <button class="px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-400 rounded-lg text-sm cursor-not-allowed">
+                            11:00
+                        </button>
+                        <button class="px-3 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-lg text-sm hover:bg-emerald-200 dark:hover:bg-emerald-900/50 transition">
+                            14:00
+                        </button>
+                        <button class="px-3 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-lg text-sm hover:bg-emerald-200 dark:hover:bg-emerald-900/50 transition">
+                            15:00
+                        </button>
+                        <button class="px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-400 rounded-lg text-sm cursor-not-allowed">
+                            16:00
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-4">
+                        <i class="fas fa-circle text-emerald-500 mr-1"></i> Available
+                        <i class="fas fa-circle text-gray-400 ml-3 mr-1"></i> Booked
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="bg-gradient-to-br from-sky-500 to-cyan-500 rounded-2xl shadow-lg p-6 text-white">
+                <h2 class="font-semibold mb-4">
+                    <i class="fas fa-lightbulb mr-2"></i>
+                    Quick Tips
+                </h2>
+                <ul class="space-y-3 text-sm text-sky-100">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle mt-0.5 mr-2"></i>
+                        Select the patient first before choosing a doctor
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle mt-0.5 mr-2"></i>
+                        Check available time slots before booking
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle mt-0.5 mr-2"></i>
+                        Add notes about symptoms for better preparation
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle mt-0.5 mr-2"></i>
+                        Emergency cases are prioritized automatically
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Recent Patients -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                    <h2 class="font-semibold text-gray-900 dark:text-white">
+                        <i class="fas fa-history mr-2 text-violet-500"></i>
+                        Recent Patients
+                    </h2>
+                </div>
+                <div class="divide-y divide-gray-200 dark:divide-gray-700">
+                    <button class="w-full px-6 py-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition flex items-center space-x-3 text-left">
+                        <div class="w-8 h-8 bg-gradient-to-br from-sky-400 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                            JD
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-900 dark:text-white">John Doe</p>
+                            <p class="text-xs text-gray-500">PAT001</p>
+                        </div>
+                    </button>
+                    <button class="w-full px-6 py-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition flex items-center space-x-3 text-left">
+                        <div class="w-8 h-8 bg-gradient-to-br from-emerald-400 to-teal-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                            SM
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-900 dark:text-white">Sarah Miller</p>
+                            <p class="text-xs text-gray-500">PAT002</p>
+                        </div>
+                    </button>
+                    <button class="w-full px-6 py-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition flex items-center space-x-3 text-left">
+                        <div class="w-8 h-8 bg-gradient-to-br from-violet-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                            RJ
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-900 dark:text-white">Robert Johnson</p>
+                            <p class="text-xs text-gray-500">PAT003</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

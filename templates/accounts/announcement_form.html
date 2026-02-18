@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Announcement - MEDCLI{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-sky-500 to-cyan-500 px-6 py-8">
+            <h1 class="text-2xl font-bold text-white">
+                {% if form.instance.pk %}Edit Announcement{% else %}Create Announcement{% endif %}
+            </h1>
+            <p class="text-sky-100 mt-2">Share important updates with your team</p>
+        </div>
+
+        <form method="post" class="p-6 space-y-6">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg p-4">
+                <p class="text-red-600 dark:text-red-400 text-sm">Please correct the errors below.</p>
+            </div>
+            {% endif %}
+
+            <div>
+                <label for="{{ form.title.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Title
+                </label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.title.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.content.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Content
+                </label>
+                {{ form.content }}
+                {% if form.content.errors %}
+                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.content.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="flex items-center">
+                <input type="checkbox" name="{{ form.is_active.name }}" id="{{ form.is_active.id_for_label }}" {% if form.is_active.value %}checked{% endif %} class="h-4 w-4 text-sky-600 focus:ring-sky-500 border-gray-300 rounded">
+                <label for="{{ form.is_active.id_for_label }}" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                    Active (visible to public)
+                </label>
+            </div>
+
+            <div class="flex justify-end space-x-4 pt-4 border-t dark:border-gray-700">
+                <a href="{% url 'accounts:announcements' %}" class="px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Cancel
+                </a>
+                <button type="submit" class="px-6 py-3 bg-gradient-to-r from-sky-500 to-cyan-500 text-white rounded-lg font-medium hover:from-sky-600 hover:to-cyan-600 transition shadow-lg">
+                    <i class="fas fa-save mr-2"></i>
+                    {% if form.instance.pk %}Update{% else %}Create{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    input[type="text"], textarea, select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        background-color: white;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .dark input[type="text"], .dark textarea, .dark select {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: white;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: #0ea5e9;
+        box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+
+    textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+</style>
+{% endblock %}
